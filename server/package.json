@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "node-unrar-js": "^2.0.2"
+  }
+}

@@ -1,0 +1,43 @@
+http://localhost:7326/?section=BD&path=_PT/__Mosquito
+
+{
+  "section": "BD",
+  "path": "_PT/__Mosquito",
+  "dirs": [
+    "Almanaque O Mosquito",
+    "Aventuras",
+    "Engenhocas e Coisas Práticas (não tem BD)",
+    "Formiga",
+    "Gafanhoto",
+    "Mick Mock Muck",
+    "Mosquito (série 1)",
+    "Mosquito (série 2)",
+    "Mosquito (série 3)",
+    "Mosquito (série 4)",
+    "Mosquito (série 5)",
+    "Mosquito, Almanaque O",
+    "Ponto Negro"
+  ],
+  "files": [
+    "Almanaque O Mosquito e A Formiga - 1945.txt",
+    "Cão Top A Viagem Extraordinária do Cão Top.cbr",
+    "Cão Top A Viagem Extraordinária do Cão Top.jpg",
+    "Estranha Aventura, Uma.jpg",
+    "Estranha Aventura, Uma.txt",
+    "Guerra No Paíz dos Insectos (formato horizontal).jpg",
+    "Guerra No Paíz dos Insectos (formato horizontal).txt",
+    "Guerra No Paíz dos Insectos (formato vertical).jpg",
+    "Guerra No Paíz dos Insectos (formato vertical).txt",
+    "Mosquito e A Formiga - 1945, Almanaque O.jpg",
+    "Mosquito e A Formiga - 1945, Almanaque O.txt",
+    "Zé Pacóvio e Grilinho - As Novas Aventuras de Zé Pacóvio e Grilinho.cbr",
+    "Zé Pacóvio e Grilinho - As Novas Aventuras de Zé Pacóvio e Grilinho.jpg"
+  ]
+}
+
+{
+  "section": "BD",
+  "path": "ASA",
+  "dirs": [ "Asterix", "Lucky Luke" ],
+  "files": [ "Jenny Jones", "Ray Banana", "Western" ]
+}

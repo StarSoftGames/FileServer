@@ -1,0 +1,12 @@
+<table width="100%" style="background-color: rgb(180, 180, 40)">
+  <tr>
+    <td><h1>Directories</h1></td>
+  </tr>
+  <tr>
+    @for (dir of directories(); track $index) {
+      <td>
+        <button>{{ dir }}</button>
+      </td>
+    }
+  </tr>
+</table>

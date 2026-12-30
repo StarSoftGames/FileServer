@@ -2,8 +2,6 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { Directories } from '../components/directories/directories';
 import { DirectoryService } from '../services/directoryService';
 import { Files } from '../components/files/files';
-import { Directory } from '../model/directory.type';
-import { File } from '../model/file.type';
 
 @Component({
   imports: [Directories, Files],
@@ -14,11 +12,12 @@ import { File } from '../model/file.type';
 export class FileBrowser implements OnInit {
   directoryService = inject(DirectoryService);
   directories = signal<Array<string>>([]);
-  files = signal<File[]>([]);
+  files = signal<Array<string>>([]);
 
   ngOnInit(): void {
     this.directoryService.getDirectoryFromApi().subscribe((dir) => {
       this.directories.set(dir.dirs);
+      this.files.set(dir.files.filter((file) => /\.(cbr|cbz|jpg|jpeg|png|gif|tmp)$/i.test(file)));
     });
   }
 }

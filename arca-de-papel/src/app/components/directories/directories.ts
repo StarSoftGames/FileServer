@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { Directory } from '../../model/directory.type';
+import { DirectoryButton } from '../directory-button/directory-button';
 
 @Component({
-  imports: [],
+  imports: [DirectoryButton],
   selector: 'app-directories',
   styleUrl: './directories.css',
   templateUrl: './directories.html',

@@ -10,10 +10,23 @@ import { catchError, EMPTY } from 'rxjs';
 })
 export class FileButton {
   fileService = inject(FileService);
-  fileName = input('File name');
-  image = signal('Cover100.png');
+  fileName = input.required<string>();
+  image = signal('Work.gif');
+  borderLeft = signal('');
+  borderRight = signal('');
 
   ngOnInit(): void {
+    const ext = this.fileName().split('.').pop()?.toUpperCase() ?? '';
+    if (ext === 'CBR' || ext === 'CBZ') {
+      this.image.set('Cover100.png');
+      this.borderLeft.set('Book100a.png');
+      this.borderRight.set('Book100b.png');
+    } else if (ext === 'JPG' || ext === 'JPEG' || ext === 'PNG' || ext === 'GIF') {
+      this.image.set('Photo100.png');
+      this.borderLeft.set('Photo100a.png');
+      this.borderRight.set('Photo100b.png');
+    }
+
     this.fileService
       .getFileFromApi(this.fileName())
       .pipe(catchError(() => EMPTY))

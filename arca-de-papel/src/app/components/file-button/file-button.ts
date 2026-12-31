@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FileService } from '../../services/file-service';
 import { catchError, EMPTY } from 'rxjs';
+import { PathService } from '../../services/path-service';
 
 @Component({
   imports: [],
@@ -9,6 +10,7 @@ import { catchError, EMPTY } from 'rxjs';
   templateUrl: './file-button.html',
 })
 export class FileButton {
+  pathService = inject(PathService);
   fileService = inject(FileService);
   fileName = input.required<string>();
   image = signal('Work.gif');
@@ -28,10 +30,14 @@ export class FileButton {
     }
 
     this.fileService
-      .getFileFromApi(this.fileName())
+      .getFileFromApi('/' + this.fileName().replace(/\.[^/.]+$/, '.ico'))
       .pipe(catchError(() => EMPTY))
       .subscribe((file) => {
         this.image.set('data:image/jpg;base64,' + file.base64);
       });
+  }
+
+  selectFile() {
+    this.pathService.setSelectedFile(this.fileName());
   }
 }

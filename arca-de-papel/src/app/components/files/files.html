@@ -1,5 +1,5 @@
 <div class="container">
-  @for (file of files(); track $index) {
+  @for (file of files(); track file) {
     <div>
       <app-file-button [fileName]="file"></app-file-button>
     </div>

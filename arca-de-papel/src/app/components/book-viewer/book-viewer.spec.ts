@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Book } from './book';
+import { Book } from './book-viewer';
 
 describe('Book', () => {
   let component: Book;

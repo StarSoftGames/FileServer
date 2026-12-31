@@ -5,18 +5,17 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "preview": "http-server ./dist/arca-de-papel/browser -p 8080",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
   "dependencies": {
-    "@angular/cdk": "^22.3.6",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
-    "@angular/material": "^22.3.6",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
     "rxjs": "~7.8.0",
@@ -26,9 +25,16 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "http-server": "^14.1.1",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
   }
 }

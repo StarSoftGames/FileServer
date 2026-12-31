@@ -1,0 +1,12 @@
+<div class="container">
+  <div><img class="button" (click)="return()" src="ExitFile64.png" /></div>
+  <div>
+    <img class="button" (click)="firstPage()" src="b_rewind.png" height="64" />
+  </div>
+  <div>
+    <img class="button" (click)="prevPage()" src="b_back.png" />
+  </div>
+  <div><img class="button" (click)="nextPage()" src="b_forward.png" /></div>
+</div>
+
+<img class="view" [src]="image()" />

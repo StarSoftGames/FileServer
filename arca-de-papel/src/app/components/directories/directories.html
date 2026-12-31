@@ -1,7 +1,13 @@
 <div class="container">
-  @for (dir of directories(); track $index) {
+  @if (!pathService.positionedAtRoot()) {
+    <div><img class="button" (click)="back()" src="ExitDir64.png" /></div>
+  }
+  @for (dir of directories(); track dir) {
     <div>
-      <app-directory-button [dirName]="dir"></app-directory-button>
+      <app-directory-button
+        [dirName]="dir"
+        (myEvent)="enterDirectory($event)"
+      ></app-directory-button>
     </div>
   }
 </div>

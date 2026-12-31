@@ -16,3 +16,12 @@
 .button {
   cursor: pointer;
 }
+
+.view {
+  display: block;
+  margin: auto;
+}
+
+:host([hidden]) {
+  display: none !important;
+}

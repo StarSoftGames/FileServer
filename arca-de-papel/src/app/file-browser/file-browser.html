@@ -1,2 +1,10 @@
-<app-directories [directories]="directories()" />
-<app-files [files]="files()" />
+<app-directories
+  [hidden]="pathService.isFileSelected()"
+  [directories]="directories()"
+  (myEvent)="changeDirectory()"
+/>
+<app-files [hidden]="pathService.isFileSelected()" [files]="files()" />
+<app-book-viewer
+  [hidden]="!pathService.isFileSelected()"
+  [isVisible]="!pathService.isFileSelected()"
+/>

@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { DirectoryService } from './directoryService';
+import { AppConfig } from './app-config';
 
-describe('DirectoryService', () => {
-  let service: DirectoryService;
+describe('AppConfig', () => {
+  let service: AppConfig;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(DirectoryService);
+    service = TestBed.inject(AppConfig);
   });
 
   it('should be created', () => {

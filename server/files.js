@@ -4,14 +4,9 @@ var fs = require("fs"); // readfile
 var url = require("url"); // get parametro
 
 // user modules
+const { PORT, ARK } = require("./files-config.js");
 var GLOBAL_CBZ = require("./cbz");
 var GLOBAL_CBR = require("./cbr");
-
-const _TV = "N:\\_TRALHAS_VARIAS\\"; // tralhasvarias.blogspot.com
-const _BDPT = "P:\\_Arca_BD_Portugal\\"; // www.bdportugal.info
-const _APR = "P:\\_Arca_APR\\"; // www.bdportugal.info
-const _TOCHA = "P:\\_Arca_Gandaresa\\"; // arca da Tocha
-const _BD = "C:\\David\\BD\\"; // a minha bd
 
 function peek2(path) {
   // read 2 bytes - para testar PK (zip) ou "Ra" (Rar)
@@ -106,12 +101,8 @@ http
     query = url_parts.query;
 
     arca = query.section; // $_GET["arca"]
-    if (arca == undefined) arca = "BDPT";
-    if (arca == "TV") arca_path = _TV;
-    else if (arca == "BDPT") arca_path = _BDPT;
-    else if (arca == "APR") arca_path = _APR;
-    else if (arca == "TOCHA") arca_path = _TOCHA;
-    else if (arca == "BD") arca_path = _BD;
+    if (arca == undefined) arca = ARK["DEFAULT"];
+    arca_path = ARK[arca];
 
     // avoid hackers
     pathname = query.path || ""; // $_GET["img"]
@@ -228,7 +219,7 @@ http
     // console.log( 'in index.js fit = ' + fit );
     // console.log( '' );
   })
-  .listen(2003);
+  .listen(PORT);
 
-console.log("Server running at http://127.0.0.1:2003/");
-console.log("Internet access at http://bazar0.com:2003/");
+console.log(`Server running at http://127.0.0.1:${PORT}/`);
+console.log(`Internet access at http://bazar0.com:${PORT}/`);

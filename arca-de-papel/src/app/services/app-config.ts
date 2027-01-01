@@ -16,7 +16,7 @@ export class AppConfig {
   private config!: AppConfig;
 
   async loadConfig(): Promise<void> {
-    this.config = await firstValueFrom(this.http.get<AppConfig>('/config.json'));
+    this.config = await firstValueFrom(this.http.get<AppConfig>('config.json'));
   }
 
   get(): AppConfig {
